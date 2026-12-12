@@ -1,1 +1,1 @@
-# HTML Weather App
+# Weather App
