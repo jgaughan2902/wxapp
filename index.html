@@ -12,25 +12,7 @@
     
     <h1>Josh's Weather App</h1>
 
-    <script type="module">
-
-        import {getData} from "./script.js";
-
-        const container = document.getElementById("weather");
-        const data = await getData();
-
-        if (!data) {
-            container.textContent = "Couldn't load data"
-        } else {
-            
-
-    
-
-    </script>
-
-    <img src="rainbow.JPG" alt="Image" width = "600" height = "330">
-
-    <br>
+    <hr>
 
     <div id = "weather">Loading weather...</div>
     <div id="temp-chart"></div>
@@ -55,19 +37,43 @@
             const formattedTime = new Date(data.current.time).toLocaleString([], {
                 dateStyle: "medium",
                 timeStyle: "short",
-                hour12: "true"
+                hour12: true
             });
             const location = "Indianapolis, Indiana";
             
             container.innerHTML = `
-            <p>Location: ${location}</p>
-            <p>Last updated at: ${formattedTime}</p>
-            <p>Temperature: ${temp} ${tempUnit}</p>
-            <p>Apparent Temperature: ${apptemp} ${tempUnit}</p>
-            <p>Humidity: ${humidity} ${humidityUnit}</p>
-            <p>Wind Speed: ${wind} ${windUnit}</p>
+                <p><strong>Location:</strong> ${location}</p>
+                <p><strong>Last updated:</strong> ${formattedTime}</p>
+
+                <table class = "weather-table">
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>Value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Temperature</td>
+                            <td>${temp} ${tempUnit}</td>
+                        </tr>
+                        <tr>
+                            <td>Apparent Temperature</td>
+                            <td>${apptemp} ${tempUnit}</td>
+                        </tr>
+                        <tr>
+                            <td>Humidity</td>
+                            <td>${humidity} ${humidityUnit}</td>
+                        </tr>
+                        <tr>
+                            <td>Wind Speed</td>
+                            <td>${wind} ${windUnit}</td>
+                        </tr>
+                    </tbody>
+                </table>
             `;
 
+    
             const hourlyTempUnit = "°F";
 
             const trace = {
