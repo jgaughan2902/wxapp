@@ -21,3 +21,28 @@ p {
 html {
     background-color: #000000
 }
+
+.weather-table {
+    border-collapse: collapse;
+    margin: 16px 0;
+    min-width: 320px;
+}
+
+.weather-table th,
+.weather-table td {
+    border: 1px solid #334155;
+    padding: 8px 14px;
+    text-align: center;
+    color: #f8fafc;
+}
+
+.weather-table th {
+    background-color: #1e293b;
+    color: #f8fafc;
+    text-align: center;
+}
+
+.weather-table td:last-child {
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
