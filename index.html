@@ -92,10 +92,19 @@
 
             const currentTime = data.current.time;
 
+            const isMobile = window.innerWidth <= 600;
+
             const layout = {
                 title: {
                     text: "Hourly Temperature Forecast",
                     font: { color: "#ffffff" }
+                },
+                autosize: true,
+                margin: {
+                    l: isMobile ? 48 : 65,
+                    r: isMobile ? 16 : 30,
+                    t: 48,
+                    b: 50
                 },
                 paper_bgcolor: "000000",
                 plot_bgcolor: "000000",
@@ -150,7 +159,10 @@
                 ]
             };
 
-            Plotly.newPlot("temp-chart", [trace], layout, { responsive: true})
+            Plotly.newPlot("temp-chart", [trace], layout, { responsive: true});
+            window.addEventListener("resize", () => {
+                Plotly.Plots.resize("temp-chart");
+            });
         };
     </script>
 
