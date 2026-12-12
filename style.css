@@ -46,3 +46,27 @@ html {
     text-align: center;
     font-variant-numeric: tabular-nums;
 }
+
+#temp-chart {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+/* Prevent wide elements from forcing horizontal overflow on small screens */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+.weather-table {
+    max-width: 100%;
+    min-width: 0;
+}
+
+@media (max-width: 600px) {
+    body {
+        margin-left: 8px;
+        margin-right: 8px;
+    }
+}
