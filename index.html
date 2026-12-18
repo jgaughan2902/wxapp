@@ -1,183 +1,27 @@
 <!doctype html>
 <html lang="en-US">
-    <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale = 1.0" />
-        <title>Josh's Weather App</title>
-        <link href="style.css" rel="stylesheet" />
-        <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
-    </head>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Josh's Weather App</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <main>
+        <h1><u>Josh's Weather App</u></h1>
 
-    <body>
-    
-    <h1>Josh's Weather App</h1>
+        <section id="weather" aria-live="polite">
+            <p>Loading weather...</p>
+        </section>
 
-    <hr>
+        <div id="temp-chart" aria-label="Hourly temperature forecast"></div>
 
-    <div id = "weather">Loading weather...</div>
-    <div id="temp-chart"></div>
-
-    <script type="module">
-
-        import {getData} from "./script.js";
-
-        const container = document.getElementById("weather");
-        const data = await getData();
-
-        if (!data) {
-            container.textContent = "Couldn't load data"
-        } else {
-            const temp = data.current.temperature_2m;
-            const apptemp = data.current.apparent_temperature;
-            const wind = data.current.wind_speed_10m;
-            const humidity = data.current.relative_humidity_2m;
-            const tempUnit = "°F";
-            const windUnit = "mph";
-            const humidityUnit = "%"
-            const formattedTime = new Date(data.current.time).toLocaleString([], {
-                dateStyle: "medium",
-                timeStyle: "short",
-                hour12: true
-            });
-            const location = "Indianapolis, Indiana";
-            
-            container.innerHTML = `
-                <p><strong>Location:</strong> ${location}</p>
-                <p><strong>Last updated:</strong> ${formattedTime}</p>
-
-                <table class = "weather-table">
-                    <thead>
-                        <tr>
-                            <th>Metric</th>
-                            <th>Value</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Temperature</td>
-                            <td>${temp} ${tempUnit}</td>
-                        </tr>
-                        <tr>
-                            <td>Apparent Temperature</td>
-                            <td>${apptemp} ${tempUnit}</td>
-                        </tr>
-                        <tr>
-                            <td>Humidity</td>
-                            <td>${humidity} ${humidityUnit}</td>
-                        </tr>
-                        <tr>
-                            <td>Wind Speed</td>
-                            <td>${wind} ${windUnit}</td>
-                        </tr>
-                    </tbody>
-                </table>
-            `;
-
-    
-            const hourlyTempUnit = "°F";
-
-            const trace = {
-                x: data.hourly.time,
-                y: data.hourly.temperature_2m,
-                type: "scatter",
-                mode: "lines",
-                name: "Hourly Temperature",
-                line: {color: "#00FFE6", width: 2},
-                hovertemplate:
-                    "<b>Time:</b> %{x}<br>" +
-                    `<b>Temperature:</b> %{y:.1f} ${hourlyTempUnit}` +
-                    "<extra></extra>"
-
-            };
-
-            const currentTime = data.current.time;
-
-            const isMobile = window.innerWidth <= 600;
-
-            const layout = {
-                title: {
-                    text: "Hourly Temperature Forecast",
-                    font: { color: "#ffffff" }
-                },
-                autosize: true,
-                margin: {
-                    l: isMobile ? 48 : 65,
-                    r: isMobile ? 16 : 30,
-                    t: 48,
-                    b: 50
-                },
-                paper_bgcolor: "000000",
-                plot_bgcolor: "000000",
-                font: {
-                    color: "ffffff"
-                },
-                hovermode: "closest",
-                xaxis: {
-                    title: "Time",
-                    color: "#cbd5e1",
-                    gridcolor: "#334155",
-                    linecolor: "#475569",
-                    xhoverformat: "%b %d, %I:%M %p"
-                },
-                yaxis: {
-                    title: `Temperature (${hourlyTempUnit})`,
-                    color: "#cbd5e1",
-                    gridcolor: "#334155",
-                    linecolor: "#475569"
-                },
-
-                shapes: [
-                    {
-                        type: "line",
-                        x0: currentTime,
-                        x1: currentTime,
-                        xref: "x",
-                        y0: 0,
-                        y1: 1,
-                        yref: "paper",
-                        line: {
-                            color: "#AD00A3",
-                            width: 2,
-                            dash: "dash"
-                        }
-                    }
-                ],
-                annotations: [
-                    {
-                        x: currentTime,
-                        xref: "x",
-                        y: 1,
-                        yref: "paper",
-                        text: "Now",
-                        showarrow: false,
-                        yshift: 10,
-                        font: {
-                            color: "#AD00A3",
-                            size: 12
-                        }
-                    }
-                ]
-            };
-
-            Plotly.newPlot("temp-chart", [trace], layout, { responsive: true});
-            window.addEventListener("resize", () => {
-                Plotly.Plots.resize("temp-chart");
-            });
-        };
-    </script>
-
-    <br>
-
-    <p>
-
-    Welcome to my weather page! I've used the publicly available data from
-
-    <a href="https://open-meteo.com/" class="button" target="_blank">open-meteo</a>.
-
-    </p>
-
-    
-
-    </body>
-
+        <p>
+            Welcome to my weather page! The data comes from
+            <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>.
+        </p>
+    </main>
+</body>
 </html>
